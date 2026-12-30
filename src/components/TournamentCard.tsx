@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Tournament } from '../types';
 import { useTournaments } from '../context/TournamentContext';
+import { FREEFIRE_BANNER, PUBG_BANNER } from '../lib/initialData';
 import { Trophy, Users, Clock, Key, Copy, Check, AlertTriangle, ShieldAlert } from 'lucide-react';
 
 interface TournamentCardProps {
@@ -44,11 +45,11 @@ export const TournamentCard: React.FC<TournamentCardProps> = ({
     await joinTournament(tournament.id);
   };
 
+  const defaultBanner = tournament.game === 'Free Fire' ? FREEFIRE_BANNER : PUBG_BANNER;
   const bannerImage =
-    tournament.banner_url ||
-    (tournament.game === 'Free Fire'
-      ? '/src/assets/images/game_banner_freefire_1793112710126.jpg'
-      : '/src/assets/images/game_banner_pubg_1793112710455.jpg');
+    !tournament.banner_url || tournament.banner_url.startsWith('/src/assets/')
+      ? defaultBanner
+      : tournament.banner_url;
 
   return (
     <div className="group relative bg-[#1A1A1A] border border-[#2A2A2A] rounded-lg overflow-hidden flex flex-col transition-all duration-200 hover:border-[#E50914]/50 hover:shadow-xl hover:shadow-black/60">

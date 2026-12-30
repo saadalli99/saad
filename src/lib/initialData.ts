@@ -1,4 +1,13 @@
 import { Tournament, TopUpItem } from '../types';
+import heroArenaImg from '../assets/images/hero_esports_arena_1793112708160.jpg';
+import storeCurrencyImg from '../assets/images/store_diamonds_uc_1793112709854.jpg';
+import freeFireBannerImg from '../assets/images/game_banner_freefire_1793112710126.jpg';
+import pubgBannerImg from '../assets/images/game_banner_pubg_1793112710455.jpg';
+
+export const HERO_ARENA_BANNER = heroArenaImg;
+export const STORE_CURRENCY_BANNER = storeCurrencyImg;
+export const FREEFIRE_BANNER = freeFireBannerImg;
+export const PUBG_BANNER = pubgBannerImg;
 
 export const OFFICIAL_PAYMENT_CHANNELS = {
   easypaisa: {
@@ -117,7 +126,7 @@ export const INITIAL_TOURNAMENTS: Tournament[] = [
     room_id: null,
     room_password: null,
     registered_players: [],
-    banner_url: '/src/assets/images/game_banner_freefire_1793112710126.jpg',
+    banner_url: FREEFIRE_BANNER,
     rules: [
       'Emulators strictly prohibited; mobile devices only.',
       'Teaming with other squads results in an immediate ban and forfeiture of prize.',
@@ -140,7 +149,7 @@ export const INITIAL_TOURNAMENTS: Tournament[] = [
     room_id: null,
     room_password: null,
     registered_players: [],
-    banner_url: '/src/assets/images/game_banner_pubg_1793112710455.jpg',
+    banner_url: PUBG_BANNER,
     rules: [
       'All players must have minimum Level 35 and Tier Crown V+ in game.',
       'iPad view and third-party crosshairs are strictly banned.',
@@ -163,7 +172,7 @@ export const INITIAL_TOURNAMENTS: Tournament[] = [
     room_id: null,
     room_password: null,
     registered_players: [],
-    banner_url: '/src/assets/images/game_banner_freefire_1793112710126.jpg',
+    banner_url: FREEFIRE_BANNER,
     rules: [
       'Both duo partners must be present in lobby on time.',
       'Default gun attributes enabled; no gun skin stats active.',
@@ -185,7 +194,7 @@ export const INITIAL_TOURNAMENTS: Tournament[] = [
     room_id: null,
     room_password: null,
     registered_players: [],
-    banner_url: '/src/assets/images/game_banner_pubg_1793112710455.jpg',
+    banner_url: PUBG_BANNER,
     rules: [
       'Solo format only. Any collusion results in permanent player blacklist.',
       'Red zone active. Vehicles permitted.',

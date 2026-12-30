@@ -1,5 +1,6 @@
 import React from 'react';
 import { Trophy, ShieldCheck, Zap, ArrowRight, Sparkles } from 'lucide-react';
+import { HERO_ARENA_BANNER } from '../lib/initialData';
 
 interface HeroBannerProps {
   onExploreMatches: () => void;
@@ -13,7 +14,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ onExploreMatches, onOpen
       {/* Background Hero Image with Measured Contrast Scrim */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/src/assets/images/hero_esports_arena_1793112708160.jpg"
+          src={HERO_ARENA_BANNER}
           alt="Netflix Tournament Championship Arena"
           className="w-full h-full object-cover object-center opacity-35"
           referrerPolicy="no-referrer"

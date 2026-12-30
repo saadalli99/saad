@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTournaments } from '../context/TournamentContext';
-import { INITIAL_TOPUP_ITEMS } from '../lib/initialData';
+import { INITIAL_TOPUP_ITEMS, STORE_CURRENCY_BANNER } from '../lib/initialData';
 import { TopUpItem, GameTitle } from '../types';
 import { Zap, AlertTriangle, ShieldCheck, CheckCircle2, ShoppingBag } from 'lucide-react';
 
@@ -69,7 +69,7 @@ export const TopUpStore: React.FC<TopUpStoreProps> = ({ onOpenCashier, onOpenAut
           <div className="w-full md:w-auto shrink-0 flex items-center gap-4">
             <div className="h-28 w-44 rounded-lg overflow-hidden border border-[#3A3A3A] bg-black">
               <img
-                src="/src/assets/images/store_diamonds_uc_1793112709854.jpg"
+                src={STORE_CURRENCY_BANNER}
                 alt="Currency Store"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"

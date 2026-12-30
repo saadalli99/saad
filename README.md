@@ -22,7 +22,7 @@ This repository includes:
 
 To enable GitHub Pages:
 1. Open your repository **Settings → Pages**.
-2. Set **Source** to **GitHub Actions**.
+2. Set **Source** to **GitHub Actions** (do **not** choose "Deploy from a branch", because the raw `main` branch serves uncompiled TypeScript and shows a blank white page).
 3. Push to `main` (or trigger **Actions → Deploy Frontend to GitHub Pages → Run workflow**).
 
 > Note: GitHub Pages hosts the static frontend only. If you want the `/api/generate-video` Express backend running too, deploy the repo to a Node.js host (such as Cloud Run, Render, or Railway) with `NODE_ENV=production`, build command `npm run build`, and start command `npm start`.

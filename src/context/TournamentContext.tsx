@@ -11,7 +11,7 @@ import {
   GameTitle,
   MatchMode
 } from '../types';
-import { INITIAL_TOURNAMENTS } from '../lib/initialData';
+import { INITIAL_TOURNAMENTS, FREEFIRE_BANNER, PUBG_BANNER } from '../lib/initialData';
 import {
   auth,
   db,
@@ -142,8 +142,11 @@ function isDemoId(id?: string | null): boolean {
 }
 
 function sanitizeTournament(t: Tournament): Tournament {
+  const defaultBanner = t.game === 'Free Fire' ? FREEFIRE_BANNER : PUBG_BANNER;
   return {
     ...t,
+    banner_url:
+      !t.banner_url || t.banner_url.startsWith('/src/assets/') ? defaultBanner : t.banner_url,
     registered_players: Array.isArray(t.registered_players)
       ? Array.from(new Set(t.registered_players.filter(pid => Boolean(pid) && !isDemoId(pid))))
       : []
@@ -1284,10 +1287,7 @@ export const TournamentProvider: React.FC<{ children: ReactNode }> = ({ children
     match_time: string;
     banner_url?: string;
   }) => {
-    const defaultBanner =
-      data.game === 'Free Fire'
-        ? '/src/assets/images/game_banner_freefire_1793112710126.jpg'
-        : '/src/assets/images/game_banner_pubg_1793112710455.jpg';
+    const defaultBanner = data.game === 'Free Fire' ? FREEFIRE_BANNER : PUBG_BANNER;
 
     const newMatch: Tournament = {
       id: `trn-${Date.now()}`,
